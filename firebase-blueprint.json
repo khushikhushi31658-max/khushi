@@ -1,0 +1,485 @@
+{
+  "entities": {
+    "Product": {
+      "title": "Product",
+      "description": "A grocery catalogue item available in Dish2Cart",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Unique product identifier"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120,
+          "description": "Product display name"
+        },
+        "brand": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "description": "Brand or farm name"
+        },
+        "category": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 60,
+          "description": "Grocery category name"
+        },
+        "price": {
+          "type": "number",
+          "description": "Selling price in INR"
+        },
+        "mrp": {
+          "type": "number",
+          "description": "Maximum retail price in INR"
+        },
+        "unit": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40,
+          "description": "Pack size or weight (e.g. 500 g, 1 L)"
+        },
+        "inStock": {
+          "type": "boolean",
+          "description": "Whether the product is currently available"
+        },
+        "stockCount": {
+          "type": "number",
+          "description": "Available inventory units"
+        },
+        "image": {
+          "type": "string",
+          "maxLength": 300,
+          "description": "Product image path or URL"
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 600,
+          "description": "Short product description"
+        },
+        "tags": {
+          "type": "array",
+          "description": "Search keywords and product badge tags such as High Protein, No Added Sugar, Organic (max 12)"
+        },
+        "dietary": {
+          "type": "array",
+          "description": "Dietary flags such as vegetarian, vegan, gluten-free, dairy-free, jain"
+        },
+        "allergens": {
+          "type": "array",
+          "description": "Allergen flags such as dairy, nuts, gluten, soy"
+        },
+        "highlights": {
+          "type": "array",
+          "description": "Short buyer-facing key feature highlights (max 6)"
+        },
+        "substituteIds": {
+          "type": "array",
+          "description": "Recommended fallback product IDs when out of stock"
+        },
+        "rackLocation": {
+          "type": "string",
+          "maxLength": 80,
+          "description": "Dark store aisle and rack bin location"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of last update"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "brand",
+        "category",
+        "price",
+        "mrp",
+        "unit",
+        "inStock",
+        "stockCount",
+        "image",
+        "description",
+        "tags",
+        "dietary",
+        "allergens",
+        "substituteIds",
+        "updatedAt"
+      ]
+    },
+    "Category": {
+      "title": "Category",
+      "description": "Grocery department category managed by admins",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 60
+        },
+        "slug": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 60,
+          "pattern": "^[a-z0-9_\\-]+$"
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 240
+        },
+        "displayOrder": {
+          "type": "number"
+        },
+        "image": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["id", "name", "slug", "description", "displayOrder", "image", "updatedAt"]
+    },
+    "UserProfilePrivate": {
+      "title": "UserProfilePrivate",
+      "description": "Private user PII and dietary preferences",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "email": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "phone": {
+          "type": "string",
+          "maxLength": 24
+        },
+        "address": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "city": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "pincode": {
+          "type": "string",
+          "maxLength": 12
+        },
+        "dietaryPreferences": {
+          "type": "array"
+        },
+        "allergenExclusions": {
+          "type": "array"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "displayName", "email", "updatedAt"]
+    },
+    "CartItem": {
+      "title": "CartItem",
+      "description": "Persisted shopping cart line item for an authenticated shopper",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "productId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "quantity": {
+          "type": "number"
+        },
+        "addedFromDish": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "substitutedFor": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "productId", "quantity", "updatedAt"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Demo grocery order placed by a shopper",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "userId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "customerName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100
+        },
+        "customerEmail": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "customerPhone": {
+          "type": "string",
+          "minLength": 7,
+          "maxLength": 24
+        },
+        "deliveryAddress": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 300
+        },
+        "pincode": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 12
+        },
+        "deliverySlot": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "paymentMethod": {
+          "type": "string",
+          "enum": ["Demo COD", "Demo UPI", "Demo Card"],
+          "maxLength": 40
+        },
+        "items": {
+          "type": "array"
+        },
+        "subtotal": {
+          "type": "number"
+        },
+        "deliveryFee": {
+          "type": "number"
+        },
+        "discount": {
+          "type": "number"
+        },
+        "couponCode": {
+          "type": "string",
+          "maxLength": 32
+        },
+        "couponDiscount": {
+          "type": "number"
+        },
+        "refundAmount": {
+          "type": "number"
+        },
+        "total": {
+          "type": "number"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["placed", "picking", "packed_ready", "out_for_delivery", "delivered", "cancelled"]
+        },
+        "isDemoOrder": {
+          "type": "boolean"
+        },
+        "darkStoreId": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "darkStoreName": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "orderType": {
+          "type": "string",
+          "enum": ["AI Dish2Cart Order", "Standard Order"]
+        },
+        "deliveryOtp": {
+          "type": "string",
+          "maxLength": 8
+        },
+        "slaMinutes": {
+          "type": "number"
+        },
+        "riderName": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "riderVehicle": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "riderRating": {
+          "type": "number"
+        },
+        "returnRequest": {
+          "type": "object",
+          "description": "Item-level return and refund request attached to a delivered order"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "userId",
+        "customerName",
+        "customerEmail",
+        "customerPhone",
+        "deliveryAddress",
+        "pincode",
+        "deliverySlot",
+        "paymentMethod",
+        "items",
+        "subtotal",
+        "deliveryFee",
+        "discount",
+        "total",
+        "status",
+        "isDemoOrder",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AdminMember": {
+      "title": "AdminMember",
+      "description": "Authorized store administrator record",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "email", "createdAt"]
+    },
+    "SupportTicket": {
+      "title": "SupportTicket",
+      "description": "Customer help center support ticket optionally linked to an order",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "userId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "orderId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "category": {
+          "type": "string",
+          "enum": [
+            "Delivery & Tracking",
+            "Returns & Refunds",
+            "Missing or Damaged Item",
+            "Payments & Coupons",
+            "AI Dish-to-Cart",
+            "Other"
+          ]
+        },
+        "subject": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 120
+        },
+        "message": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 800
+        },
+        "status": {
+          "type": "string",
+          "enum": ["open", "in_review", "resolved"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["id", "userId", "category", "subject", "message", "status", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/products/{productId}": {
+      "schema": { "$ref": "#/entities/Product" },
+      "description": "Grocery product catalogue publicly readable by shoppers and managed by admins"
+    },
+    "/categories/{categoryId}": {
+      "schema": { "$ref": "#/entities/Category" },
+      "description": "Grocery product categories publicly readable and managed by admins"
+    },
+    "/users/{userId}/private/profile": {
+      "schema": { "$ref": "#/entities/UserProfilePrivate" },
+      "description": "Isolated PII and dietary profile for an authenticated shopper"
+    },
+    "/users/{userId}/cart/{itemId}": {
+      "schema": { "$ref": "#/entities/CartItem" },
+      "description": "Authenticated shopper's persistent shopping cart items"
+    },
+    "/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/Order" },
+      "description": "Customer demo orders isolated by userId with admin fulfillment and customer return updates"
+    },
+    "/supportTickets/{ticketId}": {
+      "schema": { "$ref": "#/entities/SupportTicket" },
+      "description": "Customer help center tickets isolated by userId with admin status updates"
+    },
+    "/admins/{uid}": {
+      "schema": { "$ref": "#/entities/AdminMember" },
+      "description": "Registry of additional admin user UIDs"
+    }
+  }
+}

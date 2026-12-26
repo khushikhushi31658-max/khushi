@@ -1,0 +1,8 @@
+{
+  "name": "Dish2Cart",
+  "description": "AI-powered quick-commerce grocery shopping platform that turns English and Hinglish recipes into smart, stock-checked grocery carts.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
